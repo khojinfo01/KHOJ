@@ -554,9 +554,12 @@ form.addEventListener("submit", async function(e) {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        result.error || "Search request failed"
-      );
+  throw new Error(
+    "HTTP " + response.status +
+    " | " + (result.providerStatus || "") +
+    " | " + (result.providerMessage || result.error || "Unknown error") +
+    " | " + JSON.stringify(result.providerResponse || {})
+  );
     }
 
     if (!result.success) {
