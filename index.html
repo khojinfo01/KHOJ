@@ -17,9 +17,7 @@
   --border:#dadce0;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -90,9 +88,7 @@ main {
   margin:auto;
 }
 
-.globe {
-  font-size:48px;
-}
+.globe { font-size:48px; }
 
 h1 {
   color:var(--blue);
@@ -152,6 +148,11 @@ h1 {
   background:#123d83;
 }
 
+.searchbox button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
 .engines {
   display:flex;
   justify-content:center;
@@ -189,17 +190,64 @@ h1 {
   padding:25px 15px;
 }
 
-.card .icon {
-  font-size:30px;
-}
+.card .icon { font-size:30px; }
 
-.card h3 {
-  color:var(--blue);
-}
+.card h3 { color:var(--blue); }
 
 .card p {
   color:var(--muted);
   line-height:1.7;
+}
+
+#resultsSection {
+  display:none;
+  max-width:800px;
+  margin:45px auto;
+  text-align:left;
+}
+
+#resultsTitle {
+  color:var(--blue);
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+#searchStatus {
+  color:var(--muted);
+  text-align:center;
+  padding:20px;
+  line-height:1.7;
+}
+
+.result {
+  padding:20px 5px;
+  border-bottom:1px solid var(--border);
+}
+
+.result a {
+  color:#174ea6;
+  font-size:19px;
+  font-weight:bold;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+
+.result a:hover {
+  text-decoration:underline;
+}
+
+.result .url {
+  color:#188038;
+  font-size:13px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.result p {
+  color:#444;
+  font-size:15px;
+  line-height:1.7;
+  margin:8px 0;
 }
 
 footer {
@@ -212,17 +260,13 @@ footer {
 }
 
 @media(max-width:480px) {
-  header {
-    padding:18px 5%;
-  }
+  header { padding:18px 5%; }
 
-  main {
-    padding-top:45px;
-  }
+  main { padding-top:45px; }
 
-  .searchbox button {
-    padding:0 16px;
-  }
+  .searchbox button { padding:0 16px; }
+
+  .result { padding:18px 3px; }
 }
 </style>
 </head>
@@ -269,7 +313,11 @@ footer {
   </form>
 
   <div class="engines">
-    <button type="button" data-engine="google" class="active">
+    <button type="button" data-engine="khoj" class="active">
+      KHOJ
+    </button>
+
+    <button type="button" data-engine="google">
       Google
     </button>
 
@@ -281,6 +329,12 @@ footer {
       DuckDuckGo
     </button>
   </div>
+
+  <section id="resultsSection">
+    <h2 id="resultsTitle">KHOJ Search Results</h2>
+    <div id="searchStatus"></div>
+    <div id="resultsList"></div>
+  </section>
 
   <div class="cards">
 
@@ -316,6 +370,9 @@ footer {
 </footer>
 
 <script>
+const API_URL =
+  "https://khoj-search-api.khoj-info01.workers.dev";
+
 const browserLanguage =
   navigator.language || navigator.userLanguage || "en";
 
@@ -356,7 +413,7 @@ const detectedName =
 document.getElementById("detectedLanguage").textContent =
   "Detected browser language: " + detectedName;
 
-let currentEngine = "google";
+let currentEngine = "khoj";
 
 document.querySelectorAll("[data-engine]").forEach(button => {
   button.addEventListener("click", function() {
@@ -368,24 +425,160 @@ document.querySelectorAll("[data-engine]").forEach(button => {
   });
 });
 
-document.getElementById("searchForm").addEventListener("submit", function(e) {
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const resultsSection = document.getElementById("resultsSection");
+const resultsTitle = document.getElementById("resultsTitle");
+const searchStatus = document.getElementById("searchStatus");
+const resultsList = document.getElementById("resultsList");
+
+function showResults() {
+  resultsSection.style.display = "block";
+  resultsSection.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+function showStatus(message) {
+  searchStatus.textContent = message;
+}
+
+function clearResults() {
+  resultsList.replaceChildren();
+}
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+
+  return null;
+}
+
+function displayResults(data) {
+  clearResults();
+
+  const items = Array.isArray(data) ? data : [];
+
+  if (items.length === 0) {
+    showStatus("No results found. Try another search.");
+    return;
+  }
+
+  showStatus("Found " + items.length + " results.");
+
+  items.forEach(item => {
+    const link = safeUrl(item.url || item.link);
+
+    if (!link) return;
+
+    const card = document.createElement("article");
+    card.className = "result";
+
+    const title = document.createElement("a");
+    title.href = link;
+    title.target = "_blank";
+    title.rel = "noopener noreferrer";
+    title.textContent = item.title || link;
+
+    const url = document.createElement("div");
+    url.className = "url";
+    url.textContent = link;
+
+    const description = document.createElement("p");
+    description.textContent =
+      item.description ||
+      item.snippet ||
+      item.content ||
+      "Open this website to explore more information.";
+
+    card.appendChild(title);
+    card.appendChild(url);
+    card.appendChild(description);
+
+    resultsList.appendChild(card);
+  });
+
+  if (!resultsList.children.length) {
+    showStatus("The provider returned results, but no valid website links were found.");
+  }
+}
+
+form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const query =
-    document.getElementById("searchInput").value.trim();
+  const query = input.value.trim();
 
   if (!query) return;
 
-  const urls = {
-    google:"https://www.google.com/search?q=",
-    bing:"https://www.bing.com/search?q=",
-    duck:"https://duckduckgo.com/?q="
-  };
+  if (currentEngine !== "khoj") {
+    const urls = {
+      google:"https://www.google.com/search?q=",
+      bing:"https://www.bing.com/search?q=",
+      duck:"https://duckduckgo.com/?q="
+    };
 
-  window.open(
-    urls[currentEngine] + encodeURIComponent(query),
-    "_blank"
-  );
+    window.open(
+      urls[currentEngine] + encodeURIComponent(query),
+      "_blank"
+    );
+
+    return;
+  }
+
+  showResults();
+  clearResults();
+  showStatus("Searching KHOJ... Please wait.");
+
+  resultsTitle.textContent = "KHOJ Search Results";
+  searchButton.disabled = true;
+  searchButton.textContent = "Searching...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        query:query
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Search request failed"
+      );
+    }
+
+    if (!result.success) {
+      throw new Error(
+        result.error || "Search was unsuccessful"
+      );
+    }
+
+    displayResults(result.results);
+
+  } catch (error) {
+    clearResults();
+
+    showStatus(
+      "Search failed. Please check your connection or try again later. " +
+      error.message
+    );
+
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "Search";
+  }
 });
 
 function googleTranslateElementInit() {
