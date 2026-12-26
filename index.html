@@ -4,310 +4,371 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="KHOJ - A Digital Universe. Search, discover and explore the digital world.">
+<meta name="description" content="KHOJ - A Digital Universe. Search and discover the digital world.">
 <title>KHOJ – A Digital Universe</title>
 
 <style>
 :root {
-  --bg: #07111f;
-  --panel: #101e30;
-  --gold: #e7b94b;
-  --text: #f4f6fa;
-  --muted: #aab6c7;
+  --bg:#07111f;
+  --panel:#101e30;
+  --gold:#e7b94b;
+  --text:#f4f6fa;
+  --muted:#aab6c7;
 }
-* { box-sizing: border-box; }
+
+* {box-sizing:border-box}
+
 body {
-  margin: 0;
-  background: radial-gradient(circle at top, #152b43, var(--bg) 65%);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#18314b,var(--bg) 65%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
+
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 6%;
-  gap: 15px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 6%;
+  gap:15px;
+  flex-wrap:wrap;
 }
+
 .logo {
-  color: var(--gold);
-  font-size: 28px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  color:var(--gold);
+  font-size:27px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
-select {
-  background: var(--panel);
-  color: white;
-  border: 1px solid #34465d;
-  padding: 10px;
-  border-radius: 10px;
+
+.translate-area {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
 }
+
+.translate-label {
+  color:var(--muted);
+  font-size:14px;
+}
+
+#google_translate_element {
+  background:#fff;
+  padding:5px;
+  border-radius:8px;
+  min-height:35px;
+}
+
+.goog-te-gadget {
+  font-family:Arial,sans-serif!important;
+  color:#111!important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  padding:7px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  max-width:190px;
+}
+
+.goog-logo-link,
+.goog-te-gadget span {
+  display:none!important;
+}
+
 main {
-  text-align: center;
-  padding: 65px 18px 35px;
-  max-width: 950px;
-  margin: auto;
+  text-align:center;
+  padding:55px 18px 35px;
+  max-width:1000px;
+  margin:auto;
 }
-.globe {
-  font-size: 58px;
-  margin-bottom: 8px;
-}
+
+.globe {font-size:58px}
+
 h1 {
-  color: var(--gold);
-  font-size: clamp(40px, 8vw, 72px);
-  margin: 10px 0;
+  color:var(--gold);
+  font-size:clamp(45px,8vw,75px);
+  margin:10px 0;
 }
+
 .subtitle {
-  color: var(--muted);
-  font-size: 18px;
-  margin-bottom: 38px;
+  color:var(--muted);
+  font-size:20px;
+  margin-bottom:35px;
 }
+
+.detected {
+  color:#91a8c4;
+  font-size:13px;
+  margin:12px 0 25px;
+}
+
 .searchbox {
-  display: flex;
-  background: white;
-  padding: 7px;
-  border-radius: 18px;
-  max-width: 720px;
-  margin: auto;
-  box-shadow: 0 10px 35px #0005;
+  display:flex;
+  max-width:720px;
+  margin:auto;
+  background:white;
+  padding:7px;
+  border-radius:18px;
+  box-shadow:0 10px 35px #0005;
 }
+
 .searchbox input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font-size: 17px;
-  padding: 15px;
-  color: #111;
-  background: transparent;
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#111;
+  padding:15px;
+  font-size:17px;
 }
+
 .searchbox button {
-  border: none;
-  border-radius: 12px;
-  padding: 0 23px;
-  background: var(--gold);
-  color: #111;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
+  border:0;
+  border-radius:12px;
+  padding:0 24px;
+  background:var(--gold);
+  color:#111;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
+
 .engines {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 25px 0 50px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0 45px;
 }
+
 .engines button {
-  background: #12243a;
-  border: 1px solid #34465d;
-  color: white;
-  padding: 11px 20px;
-  border-radius: 25px;
-  cursor: pointer;
+  background:#12243a;
+  border:1px solid #34465d;
+  color:white;
+  padding:12px 20px;
+  border-radius:25px;
+  cursor:pointer;
 }
+
 .engines button.active {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color:var(--gold);
+  color:var(--gold);
 }
+
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 16px;
-  margin-top: 30px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  margin-top:30px;
 }
+
 .card {
-  background: #101e30cc;
-  border: 1px solid #263b52;
-  border-radius: 16px;
-  padding: 24px 15px;
+  background:#101e30cc;
+  border:1px solid #263b52;
+  border-radius:16px;
+  padding:24px 15px;
 }
-.card .icon { font-size: 30px; }
-.card h3 { color: var(--gold); }
-.card p { color: var(--muted); line-height: 1.6; }
+
+.card .icon {font-size:32px}
+.card h3 {color:var(--gold)}
+
+.card p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
 footer {
-  text-align: center;
-  padding: 35px 15px;
-  color: var(--muted);
-  font-size: 13px;
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:480px) {
+  header {padding:18px 5%}
+  main {padding-top:40px}
+  .searchbox button {padding:0 16px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">⌕ KHOJ</div>
-  <select id="language" aria-label="Select language">
-    <option value="en">English</option>
-    <option value="ur">اردو</option>
-    <option value="ar">العربية</option>
-    <option value="hi">हिन्दी</option>
-    <option value="zh">中文</option>
-    <option value="es">Español</option>
-    <option value="fr">Français</option>
-    <option value="de">Deutsch</option>
-    <option value="ru">Русский</option>
-    <option value="ja">日本語</option>
-    <option value="ko">한국어</option>
-    <option value="tr">Türkçe</option>
-    <option value="fa">فارسی</option>
-    <option value="bn">বাংলা</option>
-    <option value="pt">Português</option>
-  </select>
+
+  <div class="translate-area">
+    <span class="translate-label" id="languageLabel">
+      Translate website:
+    </span>
+    <div id="google_translate_element"></div>
+  </div>
 </header>
 
 <main>
   <div class="globe">🌐</div>
+
   <h1>KHOJ</h1>
-  <div class="subtitle" id="subtitle">A Digital Universe</div>
+
+  <div class="subtitle">
+    A Digital Universe
+  </div>
+
+  <div class="detected" id="detectedLanguage">
+    Your browser language is being detected...
+  </div>
 
   <form class="searchbox" id="searchForm">
-    <input id="searchInput" type="search"
-      placeholder="Search the digital world..."
-      aria-label="Search" required>
-    <button id="searchButton" type="submit">Search</button>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search the digital world in any language..."
+      aria-label="Search"
+      required
+    >
+    <button type="submit" id="searchButton">
+      Search
+    </button>
   </form>
 
   <div class="engines">
-    <button type="button" data-engine="google" class="active">Google</button>
-    <button type="button" data-engine="bing">Bing</button>
-    <button type="button" data-engine="duck">DuckDuckGo</button>
+    <button type="button" data-engine="google" class="active">
+      Google
+    </button>
+
+    <button type="button" data-engine="bing">
+      Bing
+    </button>
+
+    <button type="button" data-engine="duck">
+      DuckDuckGo
+    </button>
   </div>
 
   <div class="cards">
+
     <div class="card">
       <div class="icon">🔎</div>
-      <h3 id="webTitle">Web Search</h3>
-      <p id="webText">Explore websites from around the world.</p>
+      <h3>Web Search</h3>
+      <p>Explore websites from around the world.</p>
     </div>
+
     <div class="card">
       <div class="icon">📚</div>
-      <h3 id="knowledgeTitle">Knowledge</h3>
-      <p id="knowledgeText">Discover information and ideas.</p>
+      <h3>Knowledge</h3>
+      <p>Discover information and ideas.</p>
     </div>
+
     <div class="card">
       <div class="icon">🤖</div>
-      <h3 id="aiTitle">AI Universe</h3>
-      <p id="aiText">A new world of intelligent tools.</p>
+      <h3>AI Universe</h3>
+      <p>A new world of intelligent tools.</p>
     </div>
+
     <div class="card">
       <div class="icon">🌍</div>
-      <h3 id="discoverTitle">Discover</h3>
-      <p id="discoverText">Explore the digital universe.</p>
+      <h3>Discover</h3>
+      <p>Explore the digital universe.</p>
     </div>
+
   </div>
 </main>
 
-<footer id="footer">
+<footer>
   KHOJ – A Digital Universe | One place, a whole digital world.
 </footer>
 
 <script>
-const translations = {
-  en: {
-    subtitle:"A Digital Universe",
-    placeholder:"Search the digital world...",
-    search:"Search",
-    webTitle:"Web Search",
-    webText:"Explore websites from around the world.",
-    knowledgeTitle:"Knowledge",
-    knowledgeText:"Discover information and ideas.",
-    aiTitle:"AI Universe",
-    aiText:"A new world of intelligent tools.",
-    discoverTitle:"Discover",
-    discoverText:"Explore the digital universe.",
-    footer:"KHOJ – A Digital Universe | One place, a whole digital world."
-  },
-  ur: {
-    subtitle:"ایک ڈیجیٹل کائنات",
-    placeholder:"ڈیجیٹل دنیا میں تلاش کریں...",
-    search:"تلاش",
-    webTitle:"ویب سرچ",
-    webText:"دنیا بھر کی ویب سائٹس تلاش کریں۔",
-    knowledgeTitle:"علم و معلومات",
-    knowledgeText:"نئی معلومات اور خیالات دریافت کریں۔",
-    aiTitle:"مصنوعی ذہانت",
-    aiText:"ذہین ٹولز کی ایک نئی دنیا۔",
-    discoverTitle:"دریافت",
-    discoverText:"ڈیجیٹل کائنات کو دریافت کریں۔",
-    footer:"کھوج – ایک ڈیجیٹل کائنات | ایک جگہ، پوری ڈیجیٹل دنیا۔"
-  },
-  ar: {
-    subtitle:"عالم رقمي متكامل",
-    placeholder:"ابحث في العالم الرقمي...",
-    search:"بحث",
-    webTitle:"بحث الويب",
-    webText:"اكتشف مواقع من جميع أنحاء العالم.",
-    knowledgeTitle:"المعرفة",
-    knowledgeText:"اكتشف المعلومات والأفكار.",
-    aiTitle:"عالم الذكاء الاصطناعي",
-    aiText:"عالم جديد من الأدوات الذكية.",
-    discoverTitle:"اكتشف",
-    discoverText:"استكشف الكون الرقمي.",
-    footer:"KHOJ – عالم رقمي متكامل | عالم رقمي في مكان واحد."
-  }
-};
-
-const languageNames = {
-  hi:"हिन्दी", zh:"中文", es:"Español", fr:"Français",
-  de:"Deutsch", ru:"Русский", ja:"日本語", ko:"한국어",
-  tr:"Türkçe", fa:"فارسی", bn:"বাংলা", pt:"Português"
-};
-
 let currentEngine = "google";
 
-function setLanguage(lang) {
-  const t = translations[lang] || translations.en;
-  document.documentElement.lang = lang;
-  document.documentElement.dir =
-    ["ur", "ar", "fa"].includes(lang) ? "rtl" : "ltr";
+const browserLanguage =
+  navigator.language || navigator.userLanguage || "en";
 
-  document.getElementById("subtitle").textContent = t.subtitle;
-  document.getElementById("searchInput").placeholder = t.placeholder;
-  document.getElementById("searchButton").textContent = t.search;
-  document.getElementById("webTitle").textContent = t.webTitle;
-  document.getElementById("webText").textContent = t.webText;
-  document.getElementById("knowledgeTitle").textContent = t.knowledgeTitle;
-  document.getElementById("knowledgeText").textContent = t.knowledgeText;
-  document.getElementById("aiTitle").textContent = t.aiTitle;
-  document.getElementById("aiText").textContent = t.aiText;
-  document.getElementById("discoverTitle").textContent = t.discoverTitle;
-  document.getElementById("discoverText").textContent = t.discoverText;
-  document.getElementById("footer").textContent = t.footer;
+const languageCode =
+  browserLanguage.split("-")[0].toLowerCase();
 
-  // Other languages use English UI until their translations are added.
-}
+const languageNames = {
+  en:"English",
+  ur:"Urdu",
+  ar:"Arabic",
+  hi:"Hindi",
+  zh:"Chinese",
+  es:"Spanish",
+  fr:"French",
+  de:"German",
+  ru:"Russian",
+  ja:"Japanese",
+  ko:"Korean",
+  tr:"Turkish",
+  fa:"Persian",
+  bn:"Bengali",
+  pt:"Portuguese",
+  id:"Indonesian",
+  ms:"Malay",
+  it:"Italian",
+  nl:"Dutch",
+  th:"Thai",
+  vi:"Vietnamese",
+  pl:"Polish",
+  uk:"Ukrainian",
+  sw:"Swahili",
+  he:"Hebrew"
+};
 
-document.getElementById("language").addEventListener("change", e => {
-  setLanguage(e.target.value);
-});
+const detectedName =
+  languageNames[languageCode] || browserLanguage;
+
+document.getElementById("detectedLanguage").textContent =
+  "Detected browser language: " + detectedName;
 
 document.querySelectorAll("[data-engine]").forEach(button => {
-  button.addEventListener("click", () => {
-    currentEngine = button.dataset.engine;
-    document.querySelectorAll("[data-engine]").forEach(b =>
-      b.classList.toggle("active", b === button)
-    );
+  button.addEventListener("click", function() {
+    currentEngine = this.dataset.engine;
+
+    document.querySelectorAll("[data-engine]").forEach(b => {
+      b.classList.toggle("active", b === this);
+    });
   });
 });
 
-document.getElementById("searchForm").addEventListener("submit", e => {
+document.getElementById("searchForm").addEventListener("submit", function(e) {
   e.preventDefault();
-  const query = document.getElementById("searchInput").value.trim();
+
+  const query =
+    document.getElementById("searchInput").value.trim();
+
   if (!query) return;
 
   const urls = {
-    google: "https://www.google.com/search?q=",
-    bing: "https://www.bing.com/search?q=",
-    duck: "https://duckduckgo.com/?q="
+    google:"https://www.google.com/search?q=",
+    bing:"https://www.bing.com/search?q=",
+    duck:"https://duckduckgo.com/?q="
   };
 
-  window.open(urls[currentEngine] + encodeURIComponent(query), "_blank");
+  window.open(
+    urls[currentEngine] + encodeURIComponent(query),
+    "_blank"
+  );
 });
 
-setLanguage("en");
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    {
+      pageLanguage:"en",
+      autoDisplay:false
+    },
+    "google_translate_element"
+  );
+}
 </script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
 </body>
 </html>
