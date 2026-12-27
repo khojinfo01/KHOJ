@@ -35,7 +35,7 @@ h1{color:var(--blue);font-size:clamp(42px,8vw,68px);margin:10px 0}
 .engines{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 35px}
 .engines button{background:white;border:1px solid var(--border);color:#333;padding:9px 18px;border-radius:22px;cursor:pointer}
 .engines button.active{border-color:var(--blue);color:var(--blue);background:#f3f7ff;font-weight:bold}
-#resultsSection{display:none;max-width:780px;margin:30px auto;text-align:left}
+#resultsSection{display:none;max-width:780px;margin:30px auto;text-align:left;scroll-margin-top:20px}
 .results-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:0 0 14px;margin-bottom:8px}
 #resultsTitle{color:#202124;font-size:21px;font-weight:600;margin:0}
 #searchStatus{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}
@@ -49,7 +49,7 @@ h1{color:var(--blue);font-size:clamp(42px,8vw,68px);margin:10px 0}
 .result .url{color:var(--green);font-size:12px;margin:6px 0 8px;overflow-wrap:anywhere}
 .result p{color:#4b5057;font-size:14px;line-height:1.65;margin:0}
 .result .open-link{display:inline-block;margin-top:10px;font-size:12px;color:var(--blue);font-weight:600}
-.empty-state{padding:28px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:12px;line-height:1.7}
+.empty-state{padding:28px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:12px;line-height:1.7;overflow-wrap:anywhere}
 .loading-line{height:9px;border-radius:8px;background:#edf0f5;margin:12px 0;animation:pulse 1.2s ease-in-out infinite}
 .loading-result{padding:20px 5px;border-bottom:1px solid #edf0f4}
 .loading-line.short{width:55%}.loading-line.medium{width:80%}
@@ -82,10 +82,12 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;bor
   <h1>KHOJ</h1>
   <div class="subtitle">A Digital Universe</div>
   <div class="detected" id="detectedLanguage">Browser language</div>
+
   <form class="searchbox" id="searchForm">
     <input id="searchInput" type="search" placeholder="Search the digital world in any language..." aria-label="Search" required>
     <button type="submit" id="searchButton">Search</button>
   </form>
+
   <div class="engines">
     <button type="button" data-engine="khoj" class="active">KHOJ</button>
     <button type="button" data-engine="google">Google</button>
@@ -113,6 +115,8 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;bor
 <footer>KHOJ – A Digital Universe | One place, a whole digital world.</footer>
 
 <script>
+"use strict";
+
 const API_URL = "https://khoj-search-api.khoj-info01.workers.dev";
 const browserLanguage = navigator.language || navigator.userLanguage || "en";
 const languageCode = browserLanguage.split("-")[0].toLowerCase();
@@ -123,14 +127,18 @@ const languageNames = {
   it:"Italian",nl:"Dutch",th:"Thai",vi:"Vietnamese",pl:"Polish",uk:"Ukrainian",
   sw:"Swahili",he:"Hebrew"
 };
+
 document.getElementById("detectedLanguage").textContent =
   "Detected browser language: " + (languageNames[languageCode] || browserLanguage);
 
 let currentEngine = "khoj";
+
 document.querySelectorAll("[data-engine]").forEach(button => {
-  button.addEventListener("click", function() {
-    currentEngine = this.dataset.engine;
-    document.querySelectorAll("[data-engine]").forEach(b => b.classList.toggle("active", b === this));
+  button.addEventListener("click", () => {
+    currentEngine = button.dataset.engine;
+    document.querySelectorAll("[data-engine]").forEach(engineButton => {
+      engineButton.classList.toggle("active", engineButton.dataset.engine === currentEngine);
+    });
   });
 });
 
@@ -144,35 +152,55 @@ const resultsList = document.getElementById("resultsList");
 
 function showResults() {
   resultsSection.style.display = "block";
-  resultsSection.scrollIntoView({behavior:"smooth", block:"start"});
+  resultsSection.scrollIntoView({ behavior:"smooth", block:"start" });
 }
-function showStatus(message) { searchStatus.textContent = message; }
-function clearResults() { resultsList.replaceChildren(); }
+function showStatus(message) {
+  searchStatus.textContent = message;
+}
+function clearResults() {
+  resultsList.replaceChildren();
+}
 function safeUrl(value) {
+  if (!value || typeof value !== "string") return null;
   try {
-    const url = new URL(value);
-    if (url.protocol === "https:" || url.protocol === "http:") return url.href;
-  } catch (error) {}
+    const parsed = new URL(value);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+  } catch (_) {}
   return null;
 }
 function showLoading() {
   clearResults();
-  for (let i=0; i<4; i++) {
+  for (let i = 0; i < 4; i++) {
     const skeleton = document.createElement("div");
     skeleton.className = "loading-result";
-    skeleton.innerHTML = '<div class="loading-line short"></div><div class="loading-line medium"></div><div class="loading-line"></div>';
+    skeleton.innerHTML =
+      '<div class="loading-line short"></div><div class="loading-line medium"></div><div class="loading-line"></div>';
     resultsList.appendChild(skeleton);
   }
+}
+function cleanSummary(value) {
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/[*_`~>|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 function displayResults(data) {
   clearResults();
   const items = Array.isArray(data) ? data : [];
-  const validItems = items.filter(item => safeUrl(item.url || item.link));
+  const validItems = items.filter(item => item && safeUrl(item.url || item.link));
+
   if (!validItems.length) {
     showStatus("No results found. Try another search.");
-    resultsList.innerHTML = '<div class="empty-state">No matching web pages were returned.<br>Try a different keyword or phrase.</div>';
+    resultsList.innerHTML =
+      '<div class="empty-state">No matching web pages were returned.<br>Try a different keyword or phrase.</div>';
     return;
   }
+
   showStatus("Found " + validItems.length + " results for “" + input.value.trim() + "”.");
   validItems.forEach(item => {
     const link = safeUrl(item.url || item.link);
@@ -181,95 +209,118 @@ function displayResults(data) {
 
     const top = document.createElement("div");
     top.className = "result-top";
+
     const favicon = document.createElement("img");
     favicon.className = "favicon";
     favicon.alt = "";
     favicon.loading = "lazy";
     favicon.src = "https://www.google.com/s2/favicons?domain_url=" + encodeURIComponent(link) + "&sz=32";
     favicon.onerror = () => { favicon.style.display = "none"; };
+
     const site = document.createElement("span");
     site.className = "site-name";
-    try { site.textContent = new URL(link).hostname.replace(/^www\\./, ""); }
-    catch(error) { site.textContent = link; }
+    try {
+      site.textContent = new URL(link).hostname.replace(/^www\./, "");
+    } catch (_) {
+      site.textContent = link;
+    }
     top.append(favicon, site);
 
     const title = document.createElement("a");
-    title.href = link; title.target = "_blank"; title.rel = "noopener noreferrer";
+    title.href = link;
+    title.target = "_blank";
+    title.rel = "noopener noreferrer";
     title.textContent = item.title || site.textContent || link;
 
     const url = document.createElement("div");
-    url.className = "url"; url.textContent = link;
+    url.className = "url";
+    url.textContent = link;
 
     const description = document.createElement("p");
-    let summary = item.description || item.snippet || item.content || item.markdown || "";
-    summary = String(summary)
-      .replace(/<[^>]*>/g, " ")                    // Remove HTML tags
-      .replace(/!\\[[^\\]]*\\]\\([^)]*\\)/g, " ")  // Remove Markdown images
-      .replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g, "$1") // Keep Markdown link text
-      .replace(/https?:\\/\\/\\S+/g, " ")       // Remove raw URLs
-      .replace(/^\\s{0,3}#{1,6}\\s*/gm, "")      // Remove Markdown headings
-      .replace(/[*_`~>|]/g, " ")                    // Remove Markdown styling/quotes
-      .replace(/\\s+/g, " ")
-      .trim();
+    let summary = cleanSummary(item.description || item.snippet || item.content || item.markdown || "");
     if (summary.length > 200) summary = summary.slice(0, 197).trimEnd() + "...";
     description.textContent = summary || "Open this result to read more information.";
 
     const open = document.createElement("a");
     open.className = "open-link";
-    open.href = link; open.target = "_blank"; open.rel = "noopener noreferrer";
+    open.href = link;
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
     open.textContent = "Open website ↗";
 
     card.append(top, title, url, description, open);
     resultsList.appendChild(card);
   });
 }
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
   const query = input.value.trim();
-  if (!query) return;
+  if (!query) {
+    input.focus();
+    return;
+  }
+
   if (currentEngine !== "khoj") {
-    const urls = {
+    const searchUrls = {
       google:"https://www.google.com/search?q=",
       bing:"https://www.bing.com/search?q=",
       duck:"https://duckduckgo.com/?q="
     };
-    window.open(urls[currentEngine] + encodeURIComponent(query), "_blank");
+    const destination = searchUrls[currentEngine];
+    if (destination) window.open(destination + encodeURIComponent(query), "_blank", "noopener");
     return;
   }
+
   showResults();
   resultsTitle.textContent = "KHOJ Search Results";
   showLoading();
   showStatus("Searching KHOJ… Please wait.");
   searchButton.disabled = true;
   searchButton.textContent = "Searching…";
+
   try {
     const response = await fetch(API_URL, {
       method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({query})
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({ query })
     });
-    const result = await response.json();
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status + " | " +
-        (result.providerStatus || "") + " | " +
-        (result.providerMessage || result.error || "Unknown error"));
+
+    let result;
+    try {
+      result = await response.json();
+    } catch (_) {
+      throw new Error("The search server returned an unreadable response. Please try again.");
     }
-    if (!result.success) throw new Error(result.error || "Search was unsuccessful");
+
+    if (!response.ok) {
+      const detail = result.providerMessage || result.error || response.statusText || "Unknown error";
+      throw new Error("Server error (" + response.status + "): " + detail);
+    }
+    if (!result || result.success !== true) {
+      throw new Error((result && result.error) || "Search was unsuccessful. Please try again.");
+    }
     displayResults(result.results);
-  } catch(error) {
+  } catch (error) {
     clearResults();
     showStatus("Search failed. Please check your connection and try again.");
     const box = document.createElement("div");
     box.className = "empty-state";
-    box.textContent = error.message;
+    box.textContent = error && error.message ? error.message : "Unexpected error. Please try again.";
     resultsList.appendChild(box);
   } finally {
     searchButton.disabled = false;
     searchButton.textContent = "Search";
   }
 });
+
 function googleTranslateElementInit() {
-  new google.translate.TranslateElement({pageLanguage:"en", autoDisplay:false}, "google_translate_element");
+  if (window.google && google.translate) {
+    new google.translate.TranslateElement(
+      { pageLanguage:"en", autoDisplay:false },
+      "google_translate_element"
+    );
+  }
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
