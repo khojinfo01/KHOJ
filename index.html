@@ -202,8 +202,16 @@ function displayResults(data) {
 
     const description = document.createElement("p");
     let summary = item.description || item.snippet || item.content || item.markdown || "";
-    summary = String(summary).replace(/\\s+/g, " ").trim();
-    if (summary.length > 300) summary = summary.slice(0, 297) + "...";
+    summary = String(summary)
+      .replace(/<[^>]*>/g, " ")                    // Remove HTML tags
+      .replace(/!\\[[^\\]]*\\]\\([^)]*\\)/g, " ")  // Remove Markdown images
+      .replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g, "$1") // Keep Markdown link text
+      .replace(/https?:\\/\\/\\S+/g, " ")       // Remove raw URLs
+      .replace(/^\\s{0,3}#{1,6}\\s*/gm, "")      // Remove Markdown headings
+      .replace(/[*_`~>|]/g, " ")                    // Remove Markdown styling/quotes
+      .replace(/\\s+/g, " ")
+      .trim();
+    if (summary.length > 200) summary = summary.slice(0, 197).trimEnd() + "...";
     description.textContent = summary || "Open this result to read more information.";
 
     const open = document.createElement("a");
