@@ -6,422 +6,131 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="KHOJ - A Digital Universe. Search and discover the digital world.">
 <title>KHOJ – A Digital Universe</title>
-
 <style>
-:root {
-  --bg:#ffffff;
-  --panel:#f5f7fa;
-  --blue:#174ea6;
-  --text:#202124;
-  --muted:#5f6368;
-  --border:#dadce0;
+:root{
+  --bg:#fff;--panel:#f8f9fc;--blue:#174ea6;--blue-dark:#123d83;
+  --text:#202124;--muted:#5f6368;--border:#e0e4eb;--green:#188038;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:22px 6%;
-  gap:15px;
-  flex-wrap:wrap;
-  border-bottom:1px solid #f0f0f0;
-}
-
-.logo {
-  color:var(--blue);
-  font-size:28px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-
-.translate-area {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.translate-label {
-  color:var(--muted);
-  font-size:14px;
-}
-
-#google_translate_element {
-  background:#fff;
-  padding:5px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  min-height:35px;
-}
-
-.goog-te-gadget {
-  font-family:Arial,sans-serif!important;
-  color:#111!important;
-}
-
-.goog-te-gadget .goog-te-combo {
-  padding:7px;
-  border-radius:6px;
-  border:1px solid #ddd;
-  max-width:190px;
-}
-
-.goog-logo-link,
-.goog-te-gadget span {
-  display:none!important;
-}
-
-main {
-  text-align:center;
-  padding:75px 18px 45px;
-  max-width:1000px;
-  margin:auto;
-}
-
-.globe { font-size:48px; }
-
-h1 {
-  color:var(--blue);
-  font-size:clamp(44px,8vw,72px);
-  margin:12px 0;
-}
-
-.subtitle {
-  color:var(--muted);
-  font-size:20px;
-  margin-bottom:35px;
-}
-
-.detected {
-  color:var(--muted);
-  font-size:13px;
-  margin:12px 0 25px;
-}
-
-.searchbox {
-  display:flex;
-  max-width:720px;
-  margin:auto;
-  background:#f8f9fa;
-  padding:7px;
-  border:1px solid var(--border);
-  border-radius:16px;
-}
-
-.searchbox:focus-within {
-  border-color:var(--blue);
-}
-
-.searchbox input {
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:#111;
-  padding:15px;
-  font-size:17px;
-}
-
-.searchbox button {
-  border:0;
-  border-radius:10px;
-  padding:0 24px;
-  background:var(--blue);
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.searchbox button:hover {
-  background:#123d83;
-}
-
-.searchbox button:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-
-.engines {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:25px 0 45px;
-}
-
-.engines button {
-  background:white;
-  border:1px solid var(--border);
-  color:#333;
-  padding:11px 20px;
-  border-radius:25px;
-  cursor:pointer;
-}
-
-.engines button.active {
-  border-color:var(--blue);
-  color:var(--blue);
-  background:#f3f7ff;
-}
-
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:16px;
-  margin-top:30px;
-}
-
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:25px 15px;
-}
-
-.card .icon { font-size:30px; }
-
-.card h3 { color:var(--blue); }
-
-.card p {
-  color:var(--muted);
-  line-height:1.7;
-}
-
-#resultsSection {
-  display:none;
-  max-width:800px;
-  margin:45px auto;
-  text-align:left;
-}
-
-#resultsTitle {
-  color:var(--blue);
-  font-size:25px;
-  margin-bottom:20px;
-}
-
-#searchStatus {
-  color:var(--muted);
-  text-align:center;
-  padding:20px;
-  line-height:1.7;
-}
-
-.result {
-  padding:20px 5px;
-  border-bottom:1px solid var(--border);
-}
-
-.result a {
-  color:#174ea6;
-  font-size:19px;
-  font-weight:bold;
-  text-decoration:none;
-  overflow-wrap:anywhere;
-}
-
-.result a:hover {
-  text-decoration:underline;
-}
-
-.result .url {
-  color:#188038;
-  font-size:13px;
-  margin:8px 0;
-  overflow-wrap:anywhere;
-}
-
-.result p {
-  color:#444;
-  font-size:15px;
-  line-height:1.7;
-  margin:8px 0;
-}
-
-footer {
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:13px;
-  border-top:1px solid #f0f0f0;
-  margin-top:35px;
-}
-
-@media(max-width:480px) {
-  header { padding:18px 5%; }
-
-  main { padding-top:45px; }
-
-  .searchbox button { padding:0 16px; }
-
-  .result { padding:18px 3px; }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;gap:14px;flex-wrap:wrap;border-bottom:1px solid #f0f0f0}
+.logo{color:var(--blue);font-size:27px;font-weight:800;letter-spacing:1px}
+.translate-area{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.translate-label{color:var(--muted);font-size:13px}
+#google_translate_element{background:#fff;padding:4px;border:1px solid var(--border);border-radius:8px;min-height:34px}
+.goog-te-gadget{font-family:Arial,sans-serif!important;color:#111!important}
+.goog-te-gadget .goog-te-combo{padding:6px;border-radius:6px;border:1px solid #ddd;max-width:190px}
+.goog-logo-link,.goog-te-gadget span{display:none!important}
+main{padding:54px 18px 40px;max-width:1000px;margin:auto;text-align:center}
+.globe{font-size:42px}
+h1{color:var(--blue);font-size:clamp(42px,8vw,68px);margin:10px 0}
+.subtitle{color:var(--muted);font-size:19px;margin-bottom:22px}
+.detected{color:var(--muted);font-size:12px;margin:0 0 22px}
+.searchbox{display:flex;max-width:760px;margin:auto;background:#f8f9fa;padding:6px;border:1px solid #d9dee7;border-radius:30px;box-shadow:0 2px 8px rgba(30,50,80,.06)}
+.searchbox:focus-within{border-color:var(--blue);box-shadow:0 2px 12px rgba(23,78,166,.12)}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#111;padding:14px 18px;font-size:16px}
+.searchbox button{border:0;border-radius:24px;padding:0 25px;background:var(--blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.searchbox button:hover{background:var(--blue-dark)}
+.searchbox button:disabled{opacity:.65;cursor:wait}
+.engines{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 35px}
+.engines button{background:white;border:1px solid var(--border);color:#333;padding:9px 18px;border-radius:22px;cursor:pointer}
+.engines button.active{border-color:var(--blue);color:var(--blue);background:#f3f7ff;font-weight:bold}
+#resultsSection{display:none;max-width:780px;margin:30px auto;text-align:left}
+.results-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:0 0 14px;margin-bottom:8px}
+#resultsTitle{color:#202124;font-size:21px;font-weight:600;margin:0}
+#searchStatus{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}
+#resultsList{display:block}
+.result{padding:18px 4px 20px;border-bottom:1px solid #edf0f4}
+.result-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.favicon{width:20px;height:20px;border-radius:50%;object-fit:contain;background:#f3f5f8;flex:0 0 20px}
+.site-name{font-size:13px;color:#3c4043;overflow-wrap:anywhere}
+.result a{display:block;color:#174ea6;font-size:19px;font-weight:500;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}
+.result a:hover{text-decoration:underline}
+.result .url{color:var(--green);font-size:12px;margin:6px 0 8px;overflow-wrap:anywhere}
+.result p{color:#4b5057;font-size:14px;line-height:1.65;margin:0}
+.result .open-link{display:inline-block;margin-top:10px;font-size:12px;color:var(--blue);font-weight:600}
+.empty-state{padding:28px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:12px;line-height:1.7}
+.loading-line{height:9px;border-radius:8px;background:#edf0f5;margin:12px 0;animation:pulse 1.2s ease-in-out infinite}
+.loading-result{padding:20px 5px;border-bottom:1px solid #edf0f4}
+.loading-line.short{width:55%}.loading-line.medium{width:80%}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-top:48px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:22px 15px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(20,40,70,.06)}
+.card .icon{font-size:29px}.card h3{color:var(--blue);font-size:17px}
+.card p{color:var(--muted);line-height:1.65;font-size:14px}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;border-top:1px solid #f0f0f0;margin-top:25px}
+@media(max-width:520px){
+ header{padding:15px 5%}.logo{font-size:24px}main{padding-top:38px}
+ .searchbox{border-radius:15px}.searchbox input{padding:12px;font-size:15px}
+ .searchbox button{padding:0 15px;border-radius:11px}
+ .engines{gap:8px;margin-bottom:25px}.engines button{padding:9px 14px}
+ .result a{font-size:18px}.cards{margin-top:35px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">⌕ KHOJ</div>
-
   <div class="translate-area">
-    <span class="translate-label" id="languageLabel">
-      Translate website:
-    </span>
-
+    <span class="translate-label" id="languageLabel">Translate website:</span>
     <div id="google_translate_element"></div>
   </div>
 </header>
-
 <main>
   <div class="globe">🌐</div>
-
   <h1>KHOJ</h1>
-
-  <div class="subtitle">
-    A Digital Universe
-  </div>
-
-  <div class="detected" id="detectedLanguage">
-    Browser language
-  </div>
-
+  <div class="subtitle">A Digital Universe</div>
+  <div class="detected" id="detectedLanguage">Browser language</div>
   <form class="searchbox" id="searchForm">
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="Search the digital world in any language..."
-      aria-label="Search"
-      required
-    >
-
-    <button type="submit" id="searchButton">
-      Search
-    </button>
+    <input id="searchInput" type="search" placeholder="Search the digital world in any language..." aria-label="Search" required>
+    <button type="submit" id="searchButton">Search</button>
   </form>
-
   <div class="engines">
-    <button type="button" data-engine="khoj" class="active">
-      KHOJ
-    </button>
-
-    <button type="button" data-engine="google">
-      Google
-    </button>
-
-    <button type="button" data-engine="bing">
-      Bing
-    </button>
-
-    <button type="button" data-engine="duck">
-      DuckDuckGo
-    </button>
+    <button type="button" data-engine="khoj" class="active">KHOJ</button>
+    <button type="button" data-engine="google">Google</button>
+    <button type="button" data-engine="bing">Bing</button>
+    <button type="button" data-engine="duck">DuckDuckGo</button>
   </div>
 
   <section id="resultsSection">
-    <h2 id="resultsTitle">KHOJ Search Results</h2>
-    <div id="searchStatus"></div>
+    <div class="results-head">
+      <div>
+        <h2 id="resultsTitle">KHOJ Search Results</h2>
+        <div id="searchStatus" aria-live="polite"></div>
+      </div>
+    </div>
     <div id="resultsList"></div>
   </section>
 
   <div class="cards">
-
-    <div class="card">
-      <div class="icon">🔎</div>
-      <h3>Web Search</h3>
-      <p>Explore websites from around the world.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">📚</div>
-      <h3>Knowledge</h3>
-      <p>Discover information and ideas.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>AI Universe</h3>
-      <p>A new world of intelligent tools.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌍</div>
-      <h3>Discover</h3>
-      <p>Explore the digital universe.</p>
-    </div>
-
+    <div class="card"><div class="icon">🔎</div><h3>Web Search</h3><p>Explore websites from around the world.</p></div>
+    <div class="card"><div class="icon">📚</div><h3>Knowledge</h3><p>Discover information and ideas.</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>AI Universe</h3><p>A new world of intelligent tools.</p></div>
+    <div class="card"><div class="icon">🌍</div><h3>Discover</h3><p>Explore the digital universe.</p></div>
   </div>
 </main>
-
-<footer>
-  KHOJ – A Digital Universe | One place, a whole digital world.
-</footer>
+<footer>KHOJ – A Digital Universe | One place, a whole digital world.</footer>
 
 <script>
-const API_URL =
-  "https://khoj-search-api.khoj-info01.workers.dev";
-
-const browserLanguage =
-  navigator.language || navigator.userLanguage || "en";
-
-const languageCode =
-  browserLanguage.split("-")[0].toLowerCase();
-
+const API_URL = "https://khoj-search-api.khoj-info01.workers.dev";
+const browserLanguage = navigator.language || navigator.userLanguage || "en";
+const languageCode = browserLanguage.split("-")[0].toLowerCase();
 const languageNames = {
-  en:"English",
-  ur:"Urdu",
-  ar:"Arabic",
-  hi:"Hindi",
-  zh:"Chinese",
-  es:"Spanish",
-  fr:"French",
-  de:"German",
-  ru:"Russian",
-  ja:"Japanese",
-  ko:"Korean",
-  tr:"Turkish",
-  fa:"Persian",
-  bn:"Bengali",
-  pt:"Portuguese",
-  id:"Indonesian",
-  ms:"Malay",
-  it:"Italian",
-  nl:"Dutch",
-  th:"Thai",
-  vi:"Vietnamese",
-  pl:"Polish",
-  uk:"Ukrainian",
-  sw:"Swahili",
-  he:"Hebrew"
+  en:"English",ur:"Urdu",ar:"Arabic",hi:"Hindi",zh:"Chinese",es:"Spanish",
+  fr:"French",de:"German",ru:"Russian",ja:"Japanese",ko:"Korean",tr:"Turkish",
+  fa:"Persian",bn:"Bengali",pt:"Portuguese",id:"Indonesian",ms:"Malay",
+  it:"Italian",nl:"Dutch",th:"Thai",vi:"Vietnamese",pl:"Polish",uk:"Ukrainian",
+  sw:"Swahili",he:"Hebrew"
 };
-
-const detectedName =
-  languageNames[languageCode] || browserLanguage;
-
 document.getElementById("detectedLanguage").textContent =
-  "Detected browser language: " + detectedName;
+  "Detected browser language: " + (languageNames[languageCode] || browserLanguage);
 
 let currentEngine = "khoj";
-
 document.querySelectorAll("[data-engine]").forEach(button => {
   button.addEventListener("click", function() {
     currentEngine = this.dataset.engine;
-
-    document.querySelectorAll("[data-engine]").forEach(b => {
-      b.classList.toggle("active", b === this);
-    });
+    document.querySelectorAll("[data-engine]").forEach(b => b.classList.toggle("active", b === this));
   });
 });
 
@@ -435,169 +144,126 @@ const resultsList = document.getElementById("resultsList");
 
 function showResults() {
   resultsSection.style.display = "block";
-  resultsSection.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  resultsSection.scrollIntoView({behavior:"smooth", block:"start"});
 }
-
-function showStatus(message) {
-  searchStatus.textContent = message;
-}
-
-function clearResults() {
-  resultsList.replaceChildren();
-}
-
+function showStatus(message) { searchStatus.textContent = message; }
+function clearResults() { resultsList.replaceChildren(); }
 function safeUrl(value) {
   try {
     const url = new URL(value);
-
-    if (url.protocol === "https:" || url.protocol === "http:") {
-      return url.href;
-    }
+    if (url.protocol === "https:" || url.protocol === "http:") return url.href;
   } catch (error) {}
-
   return null;
 }
-
+function showLoading() {
+  clearResults();
+  for (let i=0; i<4; i++) {
+    const skeleton = document.createElement("div");
+    skeleton.className = "loading-result";
+    skeleton.innerHTML = '<div class="loading-line short"></div><div class="loading-line medium"></div><div class="loading-line"></div>';
+    resultsList.appendChild(skeleton);
+  }
+}
 function displayResults(data) {
   clearResults();
-
   const items = Array.isArray(data) ? data : [];
-
-  if (items.length === 0) {
+  const validItems = items.filter(item => safeUrl(item.url || item.link));
+  if (!validItems.length) {
     showStatus("No results found. Try another search.");
+    resultsList.innerHTML = '<div class="empty-state">No matching web pages were returned.<br>Try a different keyword or phrase.</div>';
     return;
   }
-
-  showStatus("Found " + items.length + " results.");
-
-  items.forEach(item => {
+  showStatus("Found " + validItems.length + " results for “" + input.value.trim() + "”.");
+  validItems.forEach(item => {
     const link = safeUrl(item.url || item.link);
-
-    if (!link) return;
-
     const card = document.createElement("article");
     card.className = "result";
 
+    const top = document.createElement("div");
+    top.className = "result-top";
+    const favicon = document.createElement("img");
+    favicon.className = "favicon";
+    favicon.alt = "";
+    favicon.loading = "lazy";
+    favicon.src = "https://www.google.com/s2/favicons?domain_url=" + encodeURIComponent(link) + "&sz=32";
+    favicon.onerror = () => { favicon.style.display = "none"; };
+    const site = document.createElement("span");
+    site.className = "site-name";
+    try { site.textContent = new URL(link).hostname.replace(/^www\\./, ""); }
+    catch(error) { site.textContent = link; }
+    top.append(favicon, site);
+
     const title = document.createElement("a");
-    title.href = link;
-    title.target = "_blank";
-    title.rel = "noopener noreferrer";
-    title.textContent = item.title || link;
+    title.href = link; title.target = "_blank"; title.rel = "noopener noreferrer";
+    title.textContent = item.title || site.textContent || link;
 
     const url = document.createElement("div");
-    url.className = "url";
-    url.textContent = link;
+    url.className = "url"; url.textContent = link;
 
     const description = document.createElement("p");
-    description.textContent =
-      item.description ||
-      item.snippet ||
-      item.content ||
-      "Open this website to explore more information.";
+    let summary = item.description || item.snippet || item.content || item.markdown || "";
+    summary = String(summary).replace(/\\s+/g, " ").trim();
+    if (summary.length > 300) summary = summary.slice(0, 297) + "...";
+    description.textContent = summary || "Open this result to read more information.";
 
-    card.appendChild(title);
-    card.appendChild(url);
-    card.appendChild(description);
+    const open = document.createElement("a");
+    open.className = "open-link";
+    open.href = link; open.target = "_blank"; open.rel = "noopener noreferrer";
+    open.textContent = "Open website ↗";
 
+    card.append(top, title, url, description, open);
     resultsList.appendChild(card);
   });
-
-  if (!resultsList.children.length) {
-    showStatus("The provider returned results, but no valid website links were found.");
-  }
 }
-
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
-
   const query = input.value.trim();
-
   if (!query) return;
-
   if (currentEngine !== "khoj") {
     const urls = {
       google:"https://www.google.com/search?q=",
       bing:"https://www.bing.com/search?q=",
       duck:"https://duckduckgo.com/?q="
     };
-
-    window.open(
-      urls[currentEngine] + encodeURIComponent(query),
-      "_blank"
-    );
-
+    window.open(urls[currentEngine] + encodeURIComponent(query), "_blank");
     return;
   }
-
   showResults();
-  clearResults();
-  showStatus("Searching KHOJ... Please wait.");
-
   resultsTitle.textContent = "KHOJ Search Results";
+  showLoading();
+  showStatus("Searching KHOJ… Please wait.");
   searchButton.disabled = true;
-  searchButton.textContent = "Searching...";
-
+  searchButton.textContent = "Searching…";
   try {
     const response = await fetch(API_URL, {
       method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        query:query
-      })
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({query})
     });
-
     const result = await response.json();
-
     if (!response.ok) {
-  throw new Error(
-    "HTTP " + response.status +
-    " | " + (result.providerStatus || "") +
-    " | " + (result.providerMessage || result.error || "Unknown error") +
-    " | " + JSON.stringify(result.providerResponse || {})
-  );
+      throw new Error("HTTP " + response.status + " | " +
+        (result.providerStatus || "") + " | " +
+        (result.providerMessage || result.error || "Unknown error"));
     }
-
-    if (!result.success) {
-      throw new Error(
-        result.error || "Search was unsuccessful"
-      );
-    }
-
+    if (!result.success) throw new Error(result.error || "Search was unsuccessful");
     displayResults(result.results);
-
-  } catch (error) {
+  } catch(error) {
     clearResults();
-
-    showStatus(
-      "Search failed. Please check your connection or try again later. " +
-      error.message
-    );
-
+    showStatus("Search failed. Please check your connection and try again.");
+    const box = document.createElement("div");
+    box.className = "empty-state";
+    box.textContent = error.message;
+    resultsList.appendChild(box);
   } finally {
     searchButton.disabled = false;
     searchButton.textContent = "Search";
   }
 });
-
 function googleTranslateElementInit() {
-  new google.translate.TranslateElement(
-    {
-      pageLanguage:"en",
-      autoDisplay:false
-    },
-    "google_translate_element"
-  );
+  new google.translate.TranslateElement({pageLanguage:"en", autoDisplay:false}, "google_translate_element");
 }
 </script>
-
-<script
-  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-</script>
-
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
