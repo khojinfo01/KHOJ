@@ -3,194 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHOJ - A Digital Universe</title>
-<meta name="description" content="KHOJ - Search the digital world, discover knowledge and explore websites from around the world.">
+<title>KHOJ – A Digital Universe</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Arial,Helvetica,sans-serif;
+ font-family:Arial,sans-serif;
  background:#fff;
  color:#202124;
 }
 header{
  text-align:center;
- padding:25px 15px 20px;
- background:#fff;
+ padding:22px 12px 12px;
 }
 .logo{
- font-size:36px;
+ font-size:38px;
  font-weight:bold;
  color:#174ea6;
- letter-spacing:2px;
+ letter-spacing:3px;
 }
-.tagline{
- color:#666;
- margin-top:5px;
- font-size:15px;
+.tagline{color:#666;margin-top:5px}
+.language{
+ max-width:1100px;
+ margin:10px auto;
+ padding:10px;
+ text-align:right;
 }
-.translate{
- margin:15px auto;
-}
+#google_translate_element{display:inline-block}
 .detected{
  color:#777;
  font-size:13px;
- margin:12px 0;
+ margin-top:7px;
 }
-main{
- max-width:900px;
- margin:20px auto;
- padding:15px;
+.container{
+ max-width:850px;
+ margin:15px auto;
+ padding:12px;
 }
-.searchbox{
+.search-title{
+ text-align:center;
+ font-size:17px;
+ color:#555;
+ margin:15px 0;
+}
+.search-box{
  display:flex;
- align-items:center;
- gap:10px;
- max-width:800px;
- margin:auto;
+ border:1px solid #ddd;
+ border-radius:30px;
+ padding:5px 12px;
+ box-shadow:0 2px 8px #00000012;
 }
-.searchbox input{
+.search-box input{
  flex:1;
  min-width:0;
- padding:15px 20px;
- border:1px solid #ccc;
- border-radius:30px;
+ border:0;
+ outline:0;
+ padding:13px 8px;
  font-size:16px;
- outline:none;
-}
-.searchbox input:focus{
- border-color:#174ea6;
- box-shadow:0 0 4px #174ea644;
-}
-button,select{
- padding:12px 18px;
- border-radius:25px;
- font-size:15px;
- cursor:pointer;
 }
 .search-btn{
  background:#174ea6;
  color:white;
- border:none;
+ border:0;
+ border-radius:25px;
+ padding:11px 20px;
+ font-size:15px;
+ cursor:pointer;
 }
-.search-btn:hover{
- background:#123d82;
+.engines{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin:17px 0 25px;
 }
-select{
- background:white;
- border:1px solid #ccc;
-}
-.shortcuts{
- text-align:center;
- margin:20px 0 30px;
-}
-.shortcuts button{
- background:white;
- color:#174ea6;
+.engines button{
  border:1px solid #ddd;
- margin:4px;
+ background:#fff;
+ border-radius:20px;
+ padding:9px 16px;
+ cursor:pointer;
+ color:#333;
 }
-.shortcuts button:hover{
- background:#eef3fc;
-}
-.status{
- text-align:center;
- margin:20px;
- color:#666;
-}
-.section-title{
- font-size:21px;
- margin:30px 0 15px;
-}
-.result{
- padding:18px;
- margin:12px 0;
- border-bottom:1px solid #eee;
-}
-.result h3{
- font-size:19px;
- font-weight:normal;
- margin:8px 0;
-}
-.result h3 a{
- color:#174ea6;
- text-decoration:none;
-}
-.result h3 a:hover{
- text-decoration:underline;
-}
-.result-url{
- color:#188038;
- font-size:13px;
- overflow-wrap:anywhere;
-}
-.result p{
- color:#444;
- line-height:1.6;
- font-size:14px;
-}
-.result-icon{
- width:18px;
- height:18px;
- vertical-align:middle;
- margin-right:5px;
-}
-.pagination{
- text-align:center;
- margin:25px 0;
-}
-.pagination button{
- margin:5px;
+.engines button.active{
  background:#174ea6;
  color:white;
- border:none;
-}
-.pagination button:disabled{
- background:#aaa;
- cursor:default;
-}
-.page-info{
- color:#666;
- margin:12px;
+ border-color:#174ea6;
 }
 .cards{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:15px;
- margin-top:45px;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ margin-top:25px;
 }
 .card{
- background:#fff;
- border:1px solid #e5e5e5;
- border-radius:10px;
- padding:22px 15px;
+ border:1px solid #eee;
+ border-radius:12px;
+ padding:20px 12px;
  text-align:center;
+ background:#fff;
+ box-shadow:0 2px 8px #00000008;
 }
-.card h3{
+.card .emoji{font-size:28px}
+.card h3{font-size:17px;margin:10px 0 6px}
+.card p{font-size:13px;color:#777;margin:0}
+#results{
+ margin-top:25px;
+}
+.result-heading{
+ font-size:17px;
+ margin-bottom:15px;
+}
+.result{
+ padding:14px 3px;
+ border-bottom:1px solid #eee;
+}
+.result-title{
  color:#174ea6;
  font-size:18px;
+ text-decoration:none;
+ font-weight:500;
 }
-.card p{
- color:#666;
+.result-title:hover{text-decoration:underline}
+.result-url{
+ color:#188038;
+ font-size:13px;
+ margin:6px 0;
+ overflow-wrap:anywhere;
+}
+.result-desc{
+ color:#555;
  font-size:14px;
  line-height:1.5;
 }
+.status{
+ text-align:center;
+ padding:20px;
+ color:#666;
+}
+.clear-btn{
+ display:block;
+ margin:15px auto;
+ padding:9px 16px;
+ background:#fff;
+ border:1px solid #ddd;
+ border-radius:20px;
+ cursor:pointer;
+}
 footer{
  text-align:center;
- padding:30px 15px;
- color:#777;
+ color:#888;
  font-size:13px;
+ padding:25px 10px;
 }
-@media(max-width:600px){
- header{padding:20px 10px}
- .logo{font-size:30px}
- main{padding:12px}
- .searchbox{flex-wrap:wrap}
- .searchbox input{width:100%;flex-basis:100%}
- .searchbox select{flex:1}
- .search-btn{flex:1}
- .result{padding:15px 5px}
+@media(max-width:550px){
+ .logo{font-size:32px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .card{padding:16px 7px}
+ .card h3{font-size:15px}
+ .search-btn{padding:10px 14px}
+ .result-title{font-size:16px}
 }
 </style>
 </head>
@@ -200,316 +173,276 @@ footer{
 <header>
  <div class="logo">⌕ KHOJ</div>
  <div class="tagline">A Digital Universe</div>
-
- <div class="translate">
-  <div id="google_translate_element"></div>
- </div>
-
- <div class="detected">
-  Detected browser language:
-  <span id="browserLanguage">Detecting...</span>
- </div>
 </header>
 
-<main>
-
-<div class="searchbox">
- <input id="searchInput"
-        type="search"
-        placeholder="Search the digital world..."
-        autocomplete="off">
-
- <select id="searchEngine">
-  <option value="khoj">KHOJ</option>
-  <option value="google">Google</option>
-  <option value="bing">Bing</option>
-  <option value="duckduckgo">DuckDuckGo</option>
- </select>
-
- <button class="search-btn" onclick="startSearch()">Search</button>
+<div class="language">
+ <div id="google_translate_element"></div>
+ <div class="detected" id="detectedLanguage"></div>
 </div>
 
-<div class="shortcuts">
- <button onclick="externalSearch('google')">Google</button>
- <button onclick="externalSearch('bing')">Bing</button>
- <button onclick="externalSearch('duckduckgo')">DuckDuckGo</button>
-</div>
+<div class="container">
 
-<div id="status" class="status"></div>
-
-<h2 id="resultsHeading" class="section-title" style="display:none">
- KHOJ Search Results
-</h2>
-
-<div id="results"></div>
-
-<div id="pagination" class="pagination" style="display:none">
- <div id="pageInfo" class="page-info"></div>
- <button id="prevBtn" onclick="previousPage()">← Previous 10</button>
- <button id="nextBtn" onclick="nextPage()">Next 10 →</button>
-</div>
-
-<div class="cards">
-
- <div class="card">
-  <h3>🔎 Web Search</h3>
-  <p>Explore websites from around the world.</p>
+ <div class="search-title">
+  Search the digital world in any language...
  </div>
 
- <div class="card">
-  <h3>📚 Knowledge</h3>
-  <p>Discover information and ideas.</p>
+ <form id="searchForm">
+  <div class="search-box">
+   <input id="searchInput" type="search"
+    placeholder="Search the digital world..."
+    autocomplete="off" required>
+   <button class="search-btn" type="submit">Search</button>
+  </div>
+ </form>
+
+ <div class="engines">
+  <button class="active" data-engine="khoj">KHOJ</button>
+  <button data-engine="google">Google</button>
+  <button data-engine="bing">Bing</button>
+  <button data-engine="duck">DuckDuckGo</button>
  </div>
 
- <div class="card">
-  <h3>🤖 AI Universe</h3>
-  <p>A new world of intelligent tools.</p>
- </div>
+ <div id="results"></div>
 
- <div class="card">
-  <h3>🌍 Discover</h3>
-  <p>Explore the digital universe.</p>
+ <div class="cards">
+  <div class="card">
+   <div class="emoji">🔎</div>
+   <h3>Web Search</h3>
+   <p>Explore websites from around the world.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">📚</div>
+   <h3>Knowledge</h3>
+   <p>Discover information and ideas.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🤖</div>
+   <h3>AI Universe</h3>
+   <p>Explore intelligent tools and technology.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🌍</div>
+   <h3>Discover</h3>
+   <p>Explore the digital universe.</p>
+  </div>
  </div>
 
 </div>
-
-</main>
 
 <footer>
- KHOJ – A Digital Universe<br>
- One Place. The Digital World.
+ KHOJ – A Digital Universe
 </footer>
 
 <script>
 const API_URL =
-"https://khoj-search-api.khoj-info01.workers.dev";
+ "https://khoj-search-api.khoj-info01.workers.dev";
 
-let allResults=[];
-let currentPage=0;
-const pageSize=10;
+const STORAGE_KEY = "khoj_last_search_v1";
 
-const searchInput=document.getElementById("searchInput");
-const resultsDiv=document.getElementById("results");
-const statusDiv=document.getElementById("status");
-const pagination=document.getElementById("pagination");
-const heading=document.getElementById("resultsHeading");
+let selectedEngine = "khoj";
 
-const language=navigator.language || "Unknown";
-document.getElementById("browserLanguage").textContent=language;
+const input = document.getElementById("searchInput");
+const resultsBox = document.getElementById("results");
 
-searchInput.addEventListener("keydown",function(e){
- if(e.key==="Enter")startSearch();
-});
-
-function externalSearch(engine){
- const query=searchInput.value.trim();
-
- if(!query){
-  alert("Please enter a search query.");
-  return;
- }
-
- let url="";
-
- if(engine==="google"){
-  url="https://www.google.com/search?q=";
- }else if(engine==="bing"){
-  url="https://www.bing.com/search?q=";
- }else{
-  url="https://duckduckgo.com/?q=";
- }
-
- window.open(url+encodeURIComponent(query),"_blank");
+function cleanText(value){
+ return String(value || "").trim();
 }
 
-async function startSearch(){
+function showResults(query, results){
 
- const query=searchInput.value.trim();
- const engine=document.getElementById("searchEngine").value;
+ resultsBox.innerHTML = "";
 
- if(!query){
-  statusDiv.textContent="Please enter a search query.";
+ const heading = document.createElement("div");
+ heading.className = "result-heading";
+ heading.textContent =
+  "KHOJ Search Results – " + results.length +
+  " results for “" + query + "”";
+
+ resultsBox.appendChild(heading);
+
+ if(!results.length){
+  const empty = document.createElement("div");
+  empty.className = "status";
+  empty.textContent = "No results found.";
+  resultsBox.appendChild(empty);
   return;
  }
 
- if(engine!=="khoj"){
-  externalSearch(engine);
-  return;
+ results.forEach(item => {
+
+  const url = item.url || item.link || "";
+  const title = item.title || url || "Website";
+  const description =
+   item.description || item.snippet || item.content || "";
+
+  if(!url) return;
+
+  const card = document.createElement("div");
+  card.className = "result";
+
+  const link = document.createElement("a");
+  link.className = "result-title";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = title;
+
+  const urlText = document.createElement("div");
+  urlText.className = "result-url";
+  urlText.textContent = url;
+
+  const desc = document.createElement("div");
+  desc.className = "result-desc";
+  desc.textContent = description;
+
+  card.appendChild(link);
+  card.appendChild(urlText);
+  card.appendChild(desc);
+
+  resultsBox.appendChild(card);
+ });
+}
+
+function saveSearch(query, results){
+ try{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+   query:query,
+   results:results,
+   savedAt:Date.now()
+  }));
+ }catch(error){
+  console.log("Could not save search",error);
  }
+}
 
- resultsDiv.innerHTML="";
- pagination.style.display="none";
- heading.style.display="none";
- statusDiv.textContent="Searching KHOJ... Please wait.";
+function restoreSearch(){
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(!saved) return;
 
- allResults=[];
- currentPage=0;
+  const data = JSON.parse(saved);
+
+  if(data.query && Array.isArray(data.results)){
+   input.value = data.query;
+   showResults(data.query,data.results);
+  }
+ }catch(error){
+  console.log("Could not restore search",error);
+ }
+}
+
+async function searchKhoj(query){
+
+ resultsBox.innerHTML =
+  '<div class="status">Searching KHOJ...</div>';
 
  try{
 
-  const response=await fetch(API_URL,{
+  const response = await fetch(API_URL,{
    method:"POST",
    headers:{
     "Content-Type":"application/json"
    },
    body:JSON.stringify({
     query:query,
-    limit:100
+    limit:10
    })
   });
 
   if(!response.ok){
-   throw new Error("Search failed: "+response.status);
+   throw new Error("Search request failed: " + response.status);
   }
 
-  const data=await response.json();
+  const data = await response.json();
 
-  if(data.error){
-   throw new Error(data.error);
+  const results =
+   data.results ||
+   data.data?.web ||
+   data.web ||
+   [];
+
+  if(!Array.isArray(results)){
+   throw new Error("Invalid search response");
   }
 
-  allResults=Array.isArray(data.results)
-   ?data.results
-   :[];
-
-  allResults=allResults.filter(item=>
-   item &&
-   (item.url||item.link) &&
-   (item.title||item.name)
-  );
-
-  statusDiv.textContent="";
-
-  if(allResults.length===0){
-   statusDiv.textContent="No results found. Please try another search.";
-   return;
-  }
-
-  heading.style.display="block";
-  displayPage();
+  saveSearch(query,results);
+  showResults(query,results);
 
  }catch(error){
 
-  statusDiv.textContent=
-   "Search failed. Please check your connection and try again.";
+  resultsBox.innerHTML =
+   '<div class="status">Search failed. Please try again.</div>';
 
   console.error(error);
  }
 }
 
-function displayPage(){
+document.getElementById("searchForm")
+.addEventListener("submit",function(event){
 
- const start=currentPage*pageSize;
- const end=start+pageSize;
- const items=allResults.slice(start,end);
+ event.preventDefault();
 
- resultsDiv.innerHTML="";
+ const query = cleanText(input.value);
+ if(!query) return;
 
- items.forEach(item=>{
+ if(selectedEngine === "khoj"){
+  searchKhoj(query);
+  return;
+ }
 
-  const title=item.title||item.name||"Untitled";
-  const url=item.url||item.link||"#";
-  const description=
-   item.description||
-   item.snippet||
-   item.content||
-   "No description available.";
+ let url = "";
 
-  let favicon="";
+ if(selectedEngine === "google"){
+  url = "https://www.google.com/search?q=";
+ }
+ else if(selectedEngine === "bing"){
+  url = "https://www.bing.com/search?q=";
+ }
+ else if(selectedEngine === "duck"){
+  url = "https://duckduckgo.com/?q=";
+ }
 
-  try{
-   favicon="https://www.google.com/s2/favicons?domain="+
-    encodeURIComponent(new URL(url).hostname)+"&sz=32";
-  }catch(e){}
+ window.open(url + encodeURIComponent(query),"_blank");
+});
 
-  const card=document.createElement("div");
-  card.className="result";
+document.querySelectorAll(".engines button")
+.forEach(button => {
 
-  card.innerHTML=`
-   <div>
-    <img class="result-icon"
-         src="${favicon}"
-         alt=""
-         onerror="this.style.display='none'">
-    <span class="result-url">${escapeHTML(domain(url))}</span>
-   </div>
+ button.addEventListener("click",function(){
 
-   <h3>
-    <a href="${escapeHTML(url)}"
-       target="_blank"
-       rel="noopener noreferrer">
-       ${escapeHTML(title)}
-    </a>
-   </h3>
+  document.querySelectorAll(".engines button")
+   .forEach(b => b.classList.remove("active"));
 
-   <div class="result-url">${escapeHTML(url)}</div>
-
-   <p>${escapeHTML(cleanDescription(description))}</p>
-  `;
-
-  resultsDiv.appendChild(card);
+  this.classList.add("active");
+  selectedEngine = this.dataset.engine;
  });
+});
 
- pagination.style.display="block";
+// Restore last search after page refresh
+restoreSearch();
 
- document.getElementById("pageInfo").textContent=
-  "Results "+(start+1)+"–"+
-  Math.min(end,allResults.length)+
-  " of "+allResults.length;
+// Detect browser language
+const languageNames = {
+ en:"English",ur:"Urdu",ar:"Arabic",hi:"Hindi",
+ fr:"French",es:"Spanish",de:"German",zh:"Chinese",
+ ja:"Japanese",ko:"Korean",ru:"Russian",pt:"Portuguese",
+ tr:"Turkish",it:"Italian",bn:"Bengali",pa:"Punjabi",
+ fa:"Persian",id:"Indonesian",ms:"Malay",ta:"Tamil",
+ te:"Telugu",th:"Thai",vi:"Vietnamese",nl:"Dutch",
+ pl:"Polish"
+};
 
- document.getElementById("prevBtn").disabled=
-  currentPage===0;
+const browserLang =
+ (navigator.language || "en").split("-")[0];
 
- document.getElementById("nextBtn").disabled=
-  end>=allResults.length;
-}
+document.getElementById("detectedLanguage").textContent =
+ "Detected browser language: " +
+ (languageNames[browserLang] || browserLang);
 
-function nextPage(){
-
- if((currentPage+1)*pageSize<allResults.length){
-  currentPage++;
-  displayPage();
-  window.scrollTo({top:0,behavior:"smooth"});
- }
-}
-
-function previousPage(){
-
- if(currentPage>0){
-  currentPage--;
-  displayPage();
-  window.scrollTo({top:0,behavior:"smooth"});
- }
-}
-
-function cleanDescription(text){
- return String(text)
-  .replace(/<[^>]*>/g," ")
-  .replace(/!\[[^\]]*\]\([^)]*\)/g," ")
-  .replace(/\s+/g," ")
-  .trim()
-  .slice(0,400);
-}
-
-function domain(url){
- try{
-  return new URL(url).hostname.replace(/^www\./,"");
- }catch(e){
-  return url;
- }
-}
-
-function escapeHTML(text){
- return String(text)
-  .replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;")
-  .replace(/"/g,"&quot;")
-  .replace(/'/g,"&#039;");
-}
-</script>
-
-<script>
+// Google Translate
 function googleTranslateElementInit(){
  new google.translate.TranslateElement({
   pageLanguage:"en",
@@ -518,7 +451,7 @@ function googleTranslateElementInit(){
 }
 </script>
 
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>
